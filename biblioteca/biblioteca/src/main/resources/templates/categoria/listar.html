@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Categorías</title>
+</head>
+<body>
+<h1>Listado de Categorías</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+    </tr>
+    <tr th:each="categoria : ${listaCategorias}">
+        <td th:text="${categoria.id}">1</td>
+        <td th:text="${categoria.nombre}">Nombre</td>
+        <td th:text="${categoria.descripcion}">Descripción</td>
+    </tr>
+    <td>
+    <a th:href="@{/categoria/editar/{id}(id=${cat.id})}">Editar</a> |
+    <a th:href="@{/categoria/eliminar/{id}(id=${cat.id})}" 
+       onclick="return confirm('¿Estás seguro de que deseas eliminar esta categoría?')">Eliminar</a>
+</td>
+
+</table>
+
+</body>
+</html>
